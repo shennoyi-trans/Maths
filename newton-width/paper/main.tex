@@ -1,0 +1,720 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,fontspec}
+\usepackage[hidelinks]{hyperref}
+\newfontfamily\zh{FandolSong-Regular.otf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\title{An all-order width lower bound for Newton coefficients in Boolean tensor contraction}
+\author{}
+\date{14 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a linear recurrence represent a child of a Boolean tensor contraction
+compactly by choosing the order in which it reads the mode exponents?
+We study this question at one root interpolation value, using finite Newton
+interpolation on the crossing tiles of a subdivided signed CNF network.
+For each integer \(u\ge 2^{72}\) we construct a legal packing with root
+edge count \(M\) such that, in every mode order, an exact recurrence for
+the distinguished child's feasible coefficient array has width at least
+\(2^{3M/(35\cdot2^{85}\sqrt u)}\). Here \(u=\lfloor
+\lceil\log_2 M\rceil/131072\rfloor\). The bound holds at the working
+precision prescribed by exact model counting. The proof selects one
+packing in which every balanced cut of the retained modes has large
+binary rank. It then lifts a minor on each cut through the shared ports,
+signed rows and finite coefficient ring. At counting precision a finite
+count of feasible Newton words gives a matching upper bound. Lean 4
+verifies the construction and both bounds on the same minimum width.
+\end{abstract}
+
+\section{Introduction}
+In the quantitative Boolean tensor contraction of OpenAI~\cite{openai,contraction},
+one root call gives rise to a family of smaller contractions. The call groups
+vertices, distributes their ports into packets and interpolates the connections
+between groups. Fix the interpolation value and one group. Specifying the
+exponent of each mode that crosses between groups selects one entry of that
+child's coefficient array. Many entries use the same ports and the same
+local constraints. How much can one save by representing them together?
+
+We allow a recurrence to choose any order of the mode exponents in advance.
+It reads each exponent once. At each step its state is a vector of ring
+elements, multiplied by a matrix that may depend on the position and
+the exponent just read. The same recurrence must give the exact answer on
+every feasible input. We construct a single legal packing for which every
+such order requires \(2^{\Omega(M/\sqrt u)}\) state coordinates.
+Theorem~\ref{th:main} specifies the constant, parameter range and precision.
+Along this family the bound is also \(2^{\Omega(M/\sqrt{\log_2 M})}\).
+
+\paragraph{Choice of coordinates.}
+At counting precision, the source bounds the number of feasible exponent
+tuples in its geometric monomial expansion~\cite{contraction}. We give a
+finite counting argument for the Newton indices at the same precision
+(Corollary~\ref{cor:upper}). Transferring a lower bound between expansions
+would also require control of their entries. For example, on a tile with at
+least three sample points the degree-two geometric source form is
+\(N_1+2N_2\), since \(j^2=\binom j1+2\binom j2\). Its square involves
+exponents at two Newton modes, which an order can place on opposite sides
+of a cut. We study one permitted packing, interpolation value and child
+in the finite Newton coordinates.
+
+\paragraph{Related lower bounds.}
+Nisan used ranks of coefficient matrices at degree cuts to lower-bound
+noncommutative algebraic branching programs~\cite{nisan}. For a full real
+tensor in a fixed order, the ranks of the prefix unfoldings are attainable
+as tensor-train ranks~\cite[Theorem 2.1]{oseledets}. Order-independent
+hardness is known for polynomial families: Kayal, Nair and Saha exhibit
+a multilinear polynomial with a linear-size depth-three circuit for which
+every read-once oblivious algebraic branching program has exponential
+width over any field~\cite[Theorem 7]{kns}. Anderson et al.\ prove width lower bounds even for bounded
+repeated reads~\cite{readk}. These results supply hard polynomials over
+fields. The additional task here is to obtain hard entries from the actual
+packet contraction. The two ends of a port share a bit, every shuffle must
+preserve its full label, only budget-feasible words are specified, and the
+coefficient ring has nilpotents. A closely related invariant comes from
+coding theory. Kashyap identifies the minimum trellis state complexity of
+a linear code with matroid pathwidth~\cite{kashyap}. We use the same
+connectivity function on the columns of the incidence--Newton matrix.
+Our task is to make it large on the retained modes using legal shuffles,
+then to preserve its contribution in the signed coefficient array.
+
+\paragraph{How the construction forces a wide state.}
+At a cut in the reading order the partial state separates the inputs already
+read from those still to come. Thus a width-\(d\) recurrence factors any
+matrix of feasible prefix--suffix pairs through \(d\) coordinates. We find
+a large such matrix in every order of the same packing. First, a probability
+estimate on four physical cycles produces a packing with large rank at all
+balanced cuts of the retained modes simultaneously (Proposition~\ref{prop:rank}).
+In any order of all modes, take a prefix containing exactly half the retained
+modes and fix the unretained exponents to zero. Second,
+an invertible binary crossing of rank \(\rho\) yields a matrix indexed on
+each side by all subsets of \(\rho\) modes. Finally, we bound the power of
+two removed from each entry when taking its binary residue. This makes the
+\(2^\rho\) lower bound on factorization dimension survive at the actual
+working precision (Lemma~\ref{lem:precision}).
+
+\section{The coefficient array and its width}
+
+Put \(s=M\), \(\lambda=\lceil\log_2s\rceil\), \(e=4\lambda\),
+\(u=\lfloor\lambda/131072\rfloor\), \(a=2u\), and \(L=2^a\).
+The construction chooses a monic \(g\in\mathbb Z[U]\) of degree \(e\) with
+binary coefficients and irreducible reduction modulo two. Write
+\[
+ \OO=\mathbb Z_{(2)}[U]/(g),\qquad
+ \A_{\ell,P}=(\OO[V]/(V^\ell))/(2^P),\quad
+ P=p+8\lceil3M/u\rceil L+8M(a+1).
+\]
+Here \(\ell,p\ge1\). Use the odd node \(t=1\), the interpolation value
+\(\zeta=1\), and \(T=1+2L\). On a packet of \(L\) slots the prescribed row is
+\[
+ W_{xy}(T)=\frac{C(T)}{C'(0)(T+x-y)},\qquad
+ C(T)=\prod_{j=-L}^{L-1}(T-j).
+\]
+Slots carry full row and column labels in \([64]^a\); labels are constant at each
+vertex and address bits specify orientations of unequal symbol pairs. We use
+labels \(0,\ldots,63\). At the first digit of an unequal packet, each parity
+tile is the source of modes directed to the opposite group. On
+\(y=y_0+2j\), \(0\le j<L/2\), the degree-\(b\) source form is
+\(N_b(X)=\sum_j\binom jb X_j\), for every \(0\le b<L/2\).
+The incoming coefficient is the \(b\)-th forward difference at zero of
+\(j\mapsto W_{x,y_0+2j}(T)\). Its exact valuation, including odd \(b\), is
+\[
+ w_b=a+1+b+v_2(b!).
+\]
+Indeed, for \(D=T+x-y_0\) odd, the \(b\)-th difference of \(1/(D-2j)\) at
+zero is \(2^b b!/\prod_{h=0}^b(D-2h)\). The remaining common prefactor has
+valuation \(a+1\). These coefficients are unique: sampling at \(j\) gives a
+triangular system with diagonal \(\binom jj=1\), so the first \(j+1\) samples
+determine the first \(j+1\) coefficients.
+
+Write \(\beta\) for an input indexed by \emph{all} packet, parity-tile and
+degree triples of unequal packets. It is feasible when
+\(\sum_Z w_Z\beta_Z<P\). In group 63, use one input bit per retained Eq2
+column. At each packet multiply the affine row factors \(l_1(z)=z\) and
+\(l_0(z)=1-z\), keeping the local column terms and all incoming mode variables.
+Extract the coefficient of the target multi-index in that packet. Multiply by
+\(\prod_{Z:\,{\rm source}(Z)=63}N_Z(X)^{\beta_Z}\), using each source's own
+tile, and by the signed clause indicators. Sum over shared column bits and
+over all row bits respecting equality vertices. This defines \(F(\beta)\) in
+\(\A_{\ell,P}\). Unary equality rows sum over both bits. A packet with no
+target factors contributes zero at a positive target exponent.
+
+For a bijective ordering \(\pi\) of the modes, a width-\(d\) representation
+has a start row \(h\), an end column \(t'\), and one \(d\times d\) matrix
+\(A_i(j)\) per input position and exponent. Its specification is
+\[
+ h\prod_{i=1}^{n} A_i(\beta_{\pi(i)})\,t'=F(\beta)
+ \qquad (\beta\text{ feasible}).
+\]
+Width is the least such integer \(d\). A diagonal machine with one state for
+every word in \(\{0,\ldots,P-1\}^n\) proves the minimum is attained. In a
+prefix flattening, any rectangle of feasible inputs factors through the
+machine state. For a full real array, the prefix ranks are attained
+simultaneously in tensor-train form~\cite[Theorem 2.1]{oseledets}.
+Here a rectangle suffices if every combination of its row and column
+indices stays within the joint budget. Multiplying the transition matrices
+up to the cut gives a row with \(d\) entries for each prefix. Multiplying
+the remaining matrices gives a column with \(d\) entries for each suffix.
+Their product is the queried entry. Consequently the minimum inner
+factorization dimension of this rectangle over \(\A_{\ell,P}\) is a
+lower bound on \(d\), with no specified values needed outside the rectangle.
+
+\begin{theorem}\label{th:main}
+For each integer \(u\ge2^{72}\) there is a subdivided signed CNF and a legal
+packing with \(s=M=n_{\rm var}+n_{\rm clause}\) and
+\(\lfloor\lceil\log_2 M\rceil/131072\rfloor=u\). For the group-63 child with
+\(\ell=1,\ p=n_{\rm var}+1\), every mode order has minimum width at least
+\[
+           2^{\,3M/(35\cdot2^{85}\sqrt u)}
+             \ \ge\ 2^{\,M/(35\cdot2^{85}u^{11/20})}.
+\]
+For each prescribed \(\ell,p\ge1\), the same bound holds in a legal layout at
+the corresponding precision. In either statement one layout works for every
+order. If only the algebraic root schedule is required, its width estimate
+already holds for \(u\ge26\).
+\end{theorem}
+
+\begin{corollary}\label{cor:upper}
+On the counting family of Theorem~\ref{th:main}, at \(\ell=1\) and
+\(p=n_{\rm var}+1\), the minimum width \(d_\pi\) satisfies
+\[
+ 2^{3M/(35\cdot2^{85}\sqrt u)} \le d_\pi \le 2^{136M/\sqrt u}.
+\]
+In particular, \(\log_2 d_\pi=\Theta(M/\sqrt u)\) uniformly in \(\pi\).
+\end{corollary}
+\begin{proof}
+Let \(\mathcal F\) be the feasible Newton words and \(T\) the number of
+crossing tiles. Each of the \(M/L\) packets has at most two such tiles,
+so \(TL\le2M\). For a word \(\beta\) set
+\(s(\beta)=\sum_Z(b_Z+1)\beta_Z\), where \(b_Z\) is the degree of mode \(Z\).
+The Newton weights give \(s(\beta)\le P\) on \(\mathcal F\). Thus, for
+\(\theta>0\),
+\[
+ |\mathcal F|e^{-\theta P}
+ \le \sum_{\beta\in\{0,\ldots,P-1\}^{n}}e^{-\theta s(\beta)}
+ =\prod_Z\sum_{j=0}^{P-1}e^{-\theta(b_Z+1)j}.
+\]
+Extend each inner sum to \(0\le j<2^P\). Writing \(j\) in binary factors it
+as \(\prod_{r=0}^{P-1}(1+e^{-\theta 2^r(b_Z+1)})\).
+Taking natural logarithms and using \(\log(1+x)\le x\), a single tile
+contributes at most
+\[
+ \sum_{r=0}^{P-1}\sum_{b=0}^{L/2-1} e^{-\theta 2^r(b+1)}
+ \le \sum_{r=0}^{P-1}\frac{1}{e^{\theta 2^r}-1}
+ \le \frac{2}{\theta}.
+\]
+Here the first bound sums a geometric progression, and the second uses
+\(e^x-1\ge x\). Consequently \(\log|\mathcal F|\le\theta P+2T/\theta\).
+At counting precision \(p\le M+1\), \(u\le M\), and \(a=2u\).
+In the formula for \(P\), use \(u\lceil3M/u\rceil\le4M\) and
+\((2u+1)u\le3L\), the latter following from \(u\le 2^u\).
+This gives \(Pu\le64ML\). With \(\theta=\sqrt u/L\) the two terms
+are at most \(64M/\sqrt u\) and \(4M/\sqrt u\), respectively.
+Since \(\log 2\ge1/2\), \(|\mathcal F|\le2^{136M/\sqrt u}\).
+
+Use one state for each \(\alpha\in\mathcal F\), start with the all-ones row,
+and on reading \(j\) at position \(i\) apply the diagonal matrix with
+entry \(\mathbf1_{\{\alpha_{\pi(i)}=j\}}\) at \(\alpha\). On a feasible
+word \(\beta\) only state \(\beta\) survives. The end column
+\((F(\alpha))_{\alpha\in\mathcal F}\) returns its Newton coefficient in the
+working ring. Thus \(d_\pi\le|\mathcal F|\) for every order. The lower
+bound follows from Theorem~\ref{th:main}.
+\end{proof}
+The declaration \code{CountingThetaWidth.counting} proves both inequalities
+for the same layout, coefficient ring, precision and reading order.
+
+\section{Ports, packets and the number of retained modes}
+Take \(k\) maximal with \(0\le k\le a\) and
+\((1024\,2^k)^2u\le L^2\). Set \(K=2^k,\ d_0=a-2,\ t_0=a-k-10\) and
+\(f=65516a+4098+k\). Define
+\[
+ X=2^{6d_0},\quad Y=2^{f+13d_0},\quad
+ m=3XY,\quad M=35\,2^{f+20a-8-k}.
+\]
+\(m\) counts retained modes and binary torus edges; \(M\) counts actual root
+ports on one side. The two-color torus has vertex set
+\(\{\mathrm L,\mathrm R\}\times(\mathbb Z/X\times\mathbb Z/Y)\).
+The three matchings join the two copies at displacement zero and at the two
+coordinate unit displacements, up to orientation. The binary incidence matrix
+\(B\) has both sets of vertex equations. The schedule gives
+\[
+ 2^{\lambda-1}<M\le2^\lambda,\quad \lambda=65536a+4096,\qquad
+ mL(35\cdot2^{30})=3MK,\quad L<2048K\sqrt u.
+\]
+For \(u\ge26\), \(k\ge16\) and the upper window has \(t_0+8\) digits.
+For \(u\ge2^{72}\), \(\lambda\le2^{18}u\) gives \(\lambda^4\le u^5\).
+The root exceeds its leaf cutoff. With \(D_{\rm arr}=64^{2a}\),
+\(D_{\rm arr}^{1000}\le M\),
+\(2D_{\rm arr}^2 2^{\lceil9\lambda/10\rceil}\le M\),
+\(LD_{\rm arr}\le M\), and \((2L)^{10}\le M^9\). These integer inequalities
+give the packing parameters for the active call.
+
+At each torus location and side a template specifies 140 distinct row ports,
+17 signed clauses and 32 equality owners. Forty-six ports carry independent
+literal bits. Each remaining port reads the bit of its equality owner.
+For an explicit indexing, use the ordered clause list in
+\code{GadgetCutParity.clauses} and the 49 row linear forms and their
+140 port indices in \code{RepairedCatalogue}. Each digit is generated from
+three six-bit words by the indicated invertible binary map. Its first two
+outputs give the row and column symbols; the third records the remaining
+freedom in the fiber. The three boundary column forms read the respective
+three words. This equality of full column labels survives identification at
+the other end of each matching. At a common row owner the row forms coincide.
+
+A legal shuffle is a separate bijection within each complete role, type,
+window and slot pool. Extend the designated pairs to the unused Eq2 columns
+of the same full label. The two ends of an original wire get opposite
+clause/equality types. Every residual row is unary. Each clause meets distinct
+variables. The physical port count is twice the number of Eq2 columns.
+There is an exact bijection of the entire stock with packet names times
+binary slot words, so there are \(M/L\) full packets. At every digit each
+symbol has \(M/64\) endpoints on either side: exchanging two symbols on the
+appropriate side of the ordered stock bijects the two fibers. One can add
+unused declared variables so that \(n_{\rm var}+n_{\rm clause}=M\).
+Their separate factor in the total model count does not enter the retained child.
+
+Every retained input has one packet, the source group 63, the target group 0,
+and an even degree \(2b\) with \(b<K\). Distinct selected triples give distinct
+ambient inputs. Within a selected packet, column \(j\) is at address \(2j\);
+the two guard digits place its corresponding core row of half-index \(h\) at
+\(2h-1\). These numerical positions are used in the Cauchy formula. They
+also fix the binary Pascal transform on the retained indices.
+
+\section{One shuffle for all balanced cuts of the retained modes}
+For a layout \(\sigma\) let \(Z_\sigma\) denote the packetwise binary Pascal
+matrix on the \(m\) retained coordinates, expressed in physical order.
+It is involutive. In this section a balanced mask selects exactly \(m/2\)
+of these \(m\) modes. For a mask \(I\),
+let \(D_I\) be diagonal restriction to \(I\), extending by zero.
+\begin{lemma}\label{lem:tail}
+For \(k\ge16\), sample the full pool bijections uniformly and four independent
+uniform physical cycles \(v^\nu\in\ker B\). The probability that some balanced
+mask \(I\) admits \(b^\nu\in\ker B\) with
+\(Z_\sigma b^\nu=D_I Z_\sigma v^\nu\) for every \(\nu\) is at most
+\(2^{-m/2^{36}}\).
+\end{lemma}
+\begin{proof}
+For a fixed layout and tuple of cycles, a witness is a tuple of partial
+cycles whose transformed symbol at every mode is either zero or the
+entire outer symbol. The mask selects which alternative applies and must
+be balanced. If the outer symbol is zero, the alternatives coincide.
+Counting occurrences of compatible partial words lets us keep that
+coincidence when several masks give the same word.
+
+Use \(G=\F^4\) for the joint symbol. In each cell of the complete physical
+pool and outer symbol, count the occurrences \(n_{c,y}\) of each candidate
+partial symbol. Write \(n_c=\sum_y n_{c,y}\),
+\[
+ D=\prod_c\frac{n_c!}{\prod_y n_{c,y}!},\qquad
+ E=\sum_c(n_c-\max_y n_{c,y}).
+\]
+Let \(v=(v^1,\ldots,v^4)\) be the physical outer tuple, \(\Sigma\) the set
+of legal shuffles, and \(b\) the outer word observed in the slots before
+the Pascal transform. Condition on \(v\) and a reachable \(b\). The fiber
+\(\Sigma_v(b)=\{\sigma:\operatorname{obs}_\sigma(v)=b\}\) has
+\(\prod_c n_c!\) elements: within each complete pool the sites of each
+outer symbol can be matched to their prescribed slots by any bijection.
+For a fixed physical partial tuple with histogram \(\eta=(n_{c,y})\),
+each target word of that histogram has \(\prod_{c,y}n_{c,y}!\) lifts
+to the fiber, hence conditional probability \(1/D\). Padded sites are
+included in these counts and carry a fixed zero partial symbol. For the
+three edge roles the unrestricted numbers are \(D_1,D_2,D_3\), with product
+\(D\). Projecting a four-cycle candidate on any role costs at most
+\(2^{4g_i}\) in fiber size. Here the three \(g_i\) are
+\(\gcd(X,Y),Y,X\) up to ordering. Taking the geometric mean bounds the number
+of physical candidates by \(2^{4\sum_i g_i/3}D^{1/3}\).
+The fiber count retains both vertex sides and includes winding and local cycles.
+
+We give the two estimates used to sum the inventories; their detailed finite
+inequalities and proofs are the Lean modules listed in Section~\ref{sec:check}.
+If \(E\le m/80\), take a modal map from each pool and outer value to a
+partial value. At a fixed legal layout the probability that any such family
+of maps has a balanced compatible completion within \(m/80\) edits is
+\(\le 2^{-m/2^{31}}\).
+The vertex tests first exclude maps far from a common affine linear part.
+For the remaining maps one counts the edits on the same role as the mode
+test, with the quota on each role retained. Zero modes above the regularity
+threshold are included as a separate event. This is the decomposition in
+\code{InstalledLowError.installed}; it sums over the modal tables after the
+outer cycles are sampled.
+
+For \(E>m/80\) expose a partial word in subset-compatible Pascal order.
+Given the earlier symbols and the outer mode \(q\), the next symbol lies in
+a translate of \(\{0,q\}\). Charge weight one to the modal value and weight
+at most \(1/2\) to each other value, keeping a single branch when \(q=0\).
+For frequency \(v\) of a nonmodal value use
+\(\min(1/2,16v/(1-16v))\) for \(v\le1/48\) and \(1/2\) otherwise.
+Write \(h_c(y)\) for these weights, \(o_c\) for the modal value, and
+\(\mu_\eta=\prod_{c,y:n_{c,y}>0}h_c(y)^{n_{c,y}}>0\) for the common
+weight of each target word of histogram \(\eta\). At a slot in cell \(c\)
+with outer Pascal symbol \(q\), the total weight of its possible next symbols
+is bounded by \(K_c(0)=1\) if \(q=0\), and by
+\(K_c(q)=1+h_c(o_c+q)\) otherwise. Indeed, a pair containing the mode
+has exactly this weight, and two nonmodal choices have total weight at most
+one. Multiplying the bounds along the exposure tree gives
+\(C_b=\prod_j K_{c_j}(q_j)\). Thus at most \(C_b/\mu_\eta\) target words of
+this histogram pass the Pascal tests. These tests allow every balanced
+witness, even if its zero symbols admit several choices of mask.
+
+Let \(H_\eta(v,b)\) be the shuffles in the fiber for which some physical
+partial tuple of histogram \(\eta\) passes those tests. Its candidates are
+tuples of cycles satisfying both sets of vertex equations across all pools.
+For each candidate the conditional probability is at most
+\(C_b/(\mu_\eta D)\). The physical candidate bound above and a union bound
+therefore give, with \(g=4\sum_i g_i\),
+\begin{equation}\label{eq:fiber}
+ \frac{|H_\eta(v,b)|}{|\Sigma_v(b)|}
+ \ \le\ (2^gD)^{1/3}\,\frac{C_b}{\mu_\eta D}
+ \ =\ 2^{g/3}D^{-2/3}\frac{C_b}{\mu_\eta}.
+\end{equation}
+This counts shuffles admitting a witness. Overlap between candidates is
+allowed in the upper bound; the denominator is the same fiber throughout.
+
+Here are the estimates that pay for summing~\eqref{eq:fiber}. All logarithms
+in the rest of the proof are to base two. On the \(m\) retained sites let
+\(c_j\) record the pool and physical outer symbol, and \(q_j\) the outer
+Pascal symbol of that site. Call the placement typical if for every table
+\(0\le T(c,q)\le1\),
+\[
+ \sum_j\left(T(c_j,q_j)-\frac1{16}\sum_{q\in G}T(c_j,q)\right)
+       \le 3m/65536 .
+\]
+For a fixed legal shuffle the exceptional probability over \(v\) is at
+most \(2^{-m/2^{35}}\). In the independent role law, the first sixteen
+least-set-bit slices of the Pascal index have independent uniform companion
+inputs, with omitted fraction at most \(2^{-16}\). Role restriction and
+H\"older's inequality account for dependencies when returning to the cycle
+law (\code{AdaptiveOuter.installed}).
+
+For each occupied retained cell set \(p_c(y)=n_{c,y}/n_c\), and write
+\[
+ G_c=\frac1{16}\sum_{q\in G}\log K_c(q)
+      -\sum_{y:p_c(y)>0}p_c(y)\log h_c(y),\quad
+ G_*=\sum_c n_cG_c,\quad H_*=\sum_c n_c H(p_c),
+\]
+where both outer sums use occupied retained cells. Padding contributes
+unit factors to \(C_b,\mu_\eta,D\). Applying typicality to
+\(T(c,q)=\log K_c(q)\in[0,1]\) gives
+\(\log(C_b/\mu_\eta)\le G_*+3m/65536\).
+The certified cell inequalities, summed over their retained mass \(m\), give
+\[
+ G_*\le 5H_*/8+m/200,\qquad
+ G_*\le 2H_*/3-E/4+3m/1000 .
+\]
+They follow by equalizing small frequencies, reducing the ordered large
+frequencies to plateaux and checking 64 rational tangent comparisons.
+Let \(d_\eta=\log D\), \(N_{\rm pool}\) be the number of complete pool keys,
+\(w=f+19d_0+9\), and \(s_\eta=256N_{\rm pool}w\). Each count fits in
+\(w\) bits, with \(16^2\) outer/partial symbol pairs per pool, so at most
+\(2^{s_\eta}\) histograms occur. The multinomial type bound and the root
+budget give
+\[
+ \tfrac23(H_*-d_\eta)+3m/65536+g/3+s_\eta
+ \le (3/65536+2^{-40})m .
+\]
+Indeed \(0\le H_*-d_\eta\le15\cdot16N_{\rm pool}w\) and
+\(2^{45}(600N_{\rm pool}w+g+10w)\le m\).
+Substituting the second cell inequality into~\eqref{eq:fiber} now bounds
+the logarithm of its right side, plus \(s_\eta\), by
+\(-E/4+(3/1000+3/65536+2^{-40})m\le-m/16384\) for \(E\ge m/80\).
+Summing over histograms spends the \(s_\eta\) bits exactly once.
+
+Finally, for fixed \(v\), let \(\mathcal T_v\) be the reachable outer words
+with a typical representative, and let \(H(v,b)\) be the union of the
+high-error events in that fiber. The preceding bound holds throughout
+each such fiber. With \(\mathcal V=(\ker B)^4\), averaging gives
+\[
+ \Pr(\text{typical and high-error hit})
+ \le \frac1{|\mathcal V|}\sum_{v\in\mathcal V}
+      \sum_{b\in\mathcal T_v}\frac{|\Sigma_v(b)|}{|\Sigma|}
+                          \frac{|H(v,b)|}{|\Sigma_v(b)|}
+ \le 2^{-m/16384}.
+\]
+The fibers partition the legal shuffles for each \(v\), so their weights
+sum to at most one over \(\mathcal T_v\). Adding the low-error,
+exceptional-outer and typical high-error probabilities gives
+\(2^{-m/2^{31}}+2^{-m/2^{35}}+2^{-m/16384}\le 2^{-m/2^{36}}\)
+since the root budget gives \(m\ge2^{37}\).
+\end{proof}
+
+For a uniform four-dimensional physical cycle subspace, condition the four
+draws on linear independence. In dimension \(d\ge4\) the success
+probability is \(\prod_{j=0}^3(1-2^{j-d})\), minimized at \(d=4\).
+This costs at most \(1024/315\). Each subspace
+has \(15\cdot14\cdot12\cdot8=20{,}160\) ordered bases. The root mass absorbs
+this factor, giving \(2^{-m/2^{37}}\) for the existence of a compatible
+balanced mask, including the active-far event with rank four on each side.
+
+\begin{proposition}\label{prop:rank}
+There exists one legal layout in which every balanced cut \(I\) of the
+retained modes satisfies
+\[
+ \rank((BZ_\sigma D_I Z_\sigma)|_{\ker B})\ge m/2^{38}.
+\]
+\end{proposition}
+\begin{proof}
+Select a layout whose conditional probability in Lemma~\ref{lem:tail} is at
+most the joint bound. For a fixed \(I\) the only possible partial tuple is
+\(b^\nu=Z_\sigma D_I Z_\sigma v^\nu\). A syndrome map of rank \(r\) vanishes
+on four independent uniform inputs with probability \(2^{-4r}\).
+The event for this mask is contained in the event for some mask. Thus
+\(2^{-4r}\le2^{-m/2^{36}}\), simultaneously for every balanced mask.
+\end{proof}
+The layout can be selected by finite search: order the complete pool
+permutations lexicographically, enumerate balanced masks, and test the binary
+syndrome ranks by elimination. Proposition~\ref{prop:rank} proves termination.
+This selection rule has no efficiency requirement.
+
+\section{From binary rank to physical coefficients}
+For each ordering of the retained modes take its balanced prefix and write
+\(S=(S_L\ S_R)\) for the ordered incidence--Newton columns. Conjugating back
+by the actual seat and vertex relabelings identifies its prefix syndrome
+with that of Proposition~\ref{prop:rank}. On \(\ker S\), the map
+\(x\mapsto S_Lx_L\) has image \(\operatorname{im} S_L\cap\operatorname{im} S_R\):
+two preimages of a common syndrome concatenate to a kernel vector over \(\F\).
+Its dimension is the column-matroid connectivity
+\(\rank S_L+\rank S_R-\rank S\)~\cite{kashyap}. The full columns span a codimension-one
+space in the binary vertex space. For the effective alternating form on
+these columns the crossing rank loses at most one relative to connectivity.
+Absorbing that loss in the size bound gives a crossing of rank
+\(\rho\ge m/2^{44}\). Pick \(\rho\) original columns on each side giving an
+invertible crossing. The displayed density identities yield
+\[
+ \rho\ \ge\ \frac{m}{2^{44}}
+   =\frac{3MK}{2^{44}L(35\cdot2^{30})}
+   >\frac{3M}{35\cdot2^{85}\sqrt u}.
+\]
+
+On subsets of these columns the binary normalized moments are the principal
+determinants of the effective alternating matrix. At the level of the signed
+SAT rows this evaluation comes from summing the local clause and equality
+states with their actual strong and weak column reads. The Walsh boundary
+calculation gives the alternating reference. Sealing an unmarked gadget
+keeps its private variables away from the occupied reads. Integration of
+the weak terms then preserves the normalized residue, including the true
+background columns. The resulting equality, before forming a minor, is
+\code{OrderedPhysicalMoment.residue}.
+To see why arbitrary same-side entries cause no loss, delete a symmetric
+entry on two left indices and add its multiple of the row with those
+indices removed whenever both are present. This triangular operation is
+invertible; the right-side operation is the corresponding column operation.
+With both diagonal blocks cleared, subsets of unequal size give zero and
+the size-\(j\) block is the \(j\)-th compound of the invertible crossing
+(binary squaring fixes its determinants). Inverting the underlying crossing
+inverts every compound. The subset matrix therefore has a nonsingular
+\(2^\rho\)-square minor, including the empty subset.
+
+For a selected mode let \(w_i=a+1+2b_i+v_2((2b_i)!)\). Write \(Z_0\)
+for the common power of two paid for summing over the physical assignments.
+After insertion of \(2^{w_i}N_{2b_i}\), the selected actual entries have the
+form \(2^{l_X+r_Y}U_{XY}\), where the reduction of \(U\) is the nonsingular
+subset minor and
+\[
+ l_X=Z_0+\sum_{i\in X}(w_i-1),\qquad r_Y=\sum_{i\in Y}(w_i-1).
+\]
+The real endpoint count gives \(Z_0\le M\), and
+\(Z_0+m(a+1+4K)<P\) by maximal admissible tile size and the exact density.
+In particular \(l_X+r_Y<P\) for each entry.
+
+\begin{lemma}\label{lem:precision}
+Let \(R\) be a domain with a homomorphism to a field sending
+\(0\ne p_*\) to zero. Suppose \(U\) is a square matrix whose reduction
+has nonzero determinant. If \(l_i+r_j<P\) for every pair, every factorization
+of \((p_*^{l_i+r_j}U_{ij})_{ij}\) modulo \(p_*^P\) has intermediate dimension
+at least the size of \(U\).
+\end{lemma}
+\begin{proof}
+Lift both factors entrywise to \(B,C\) over \(R\). Their product is
+\(\operatorname{diag}(p_*^{l_i})U'\operatorname{diag}(p_*^{r_j})\) with
+\(U'_{ij}=U_{ij}+p_*^{P-l_i-r_j}E_{ij}\) for some \(E_{ij}\in R\).
+Reduction preserves the determinant of \(U\), so \(U'\) has nonzero
+determinant. Over the fraction field both diagonal matrices are invertible.
+The rank of \(BC\) forces the intermediate dimension to be at least the
+size of the minor.
+\end{proof}
+Apply Lemma~\ref{lem:precision} with \(p_*=2\), using the monic lift
+of an irreducible polynomial over \(\F\). Removing source weights from a
+matrix preserves the lower bound, since diagonal multiplication restores
+the weighted matrix. The completed root sum includes discarded Eq2
+columns; it equals the group-restricted matrix times \(2^{\#\rm discarded}\).
+Multiplication transfers any proposed small factorization back to the
+completed sum. Specialization \(V\mapsto0\) likewise transfers a proposed
+factorization over \(\A_{\ell,P}\) to one over \(\OO/(2^P)\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The direct sum over consistent original port bits agrees entrywise with the
+array computed using gadget coordinates. The 46 clause sockets and 32
+independent equality bits parametrize the consistent assignments bijectively;
+the signed test at each clause reads the same physical bits. Fix all
+unretained exponents to zero and let selected exponents be zero or one.
+Every such word is feasible. Every retained input is a source, so all target
+multi-indices vanish on this slice. The constant coefficient of the affine
+channel product inside each packet is then precisely its local product.
+Summing the two output channels at a residual unary vertex gives one.
+This yields the group-restricted squarefree matrix just bounded.
+
+Sort the selected positions in an arbitrary full order. Cut immediately
+before the first position of their second half. Multiplying all transition
+matrices on each side gives a factorization through the state space,
+including transitions for interleaved zero inputs. Its dimension is at least
+\(2^\rho\). Finally, increasing \(p\) enlarges the feasible set and allows
+each transition and its output to be reduced to the previous precision.
+Thus the base layout can use the counting precision determined by its own
+number of declared variables. This proves the quantified bounds.
+\end{proof}
+
+\section{Formal statements and replication}\label{sec:check}
+All names below are in the \code{ElevenTwenty} namespace.
+The \code{SquareRoot} results are in \code{SquareRootWidth.lean}; other prefixes
+name their source files under \code{formal/certificates/}.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Statement & Lean declarations\\\midrule
+Theorem~\ref{th:main}, counting root & \code{SquareRoot.counting}\\
+Corollary~\ref{cor:upper}, both bounds & \code{CountingThetaWidth.counting},
+\code{NewtonWordBound.upper}, \code{NewtonWordBound.diagonal}\\
+All orders at prescribed precision & \code{SquareRoot.OriginalChildStatement.Statement},
+\code{SquareRoot.AllOrderSAT.lower\_bound}\\
+Input size and precision & \code{CNFSize.padded}, \code{PrecisionMonotone.dimension},
+\code{CountingRoot.installed}\\
+Full stock and physical sum & \code{PacketLoad.exact\_load}, \code{ActualRowStates.reads},
+\code{SATPortContraction.all\_entries}\\
+Exact row and valuation & \code{UniquePacketNewton.identifies},
+\code{UniquePacketNewton.valuation}\\
+Lemma~\ref{lem:tail} & \code{InstalledLowError.installed},
+\code{PhysicalHighError.typical\_hit}, \code{BalancedCycleTail.bound}\\
+Uniform four-space corollary & \code{UniformPlaneTail.subevent},
+\code{UniformPlaneTail.active\_far\_eight}\\
+Proposition~\ref{prop:rank} and crossing & \code{AllMaskRank.installed},
+\code{ScheduledCrossing.installed}\\
+Residue, Gaussian minor and budget & \code{OrderedPhysicalMoment.residue},
+\code{ScheduledGaussian.installed}, \code{ScheduledPrecision.budget}\\
+Lemma~\ref{lem:precision} & \code{PrecisionMinor.quotient\_factor\_lower}\\
+Child and minimum state dimension & \code{PhysicalChildArray.slice},
+\code{PhysicalArrayWidth.installed}, \code{LeastRecurrence.attained}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The ancillary proof archive contains the Lean sources, locked dependency
+manifest, declaration index and finite controls. To build the theorem
+entry point and replay Corollary~\ref{cor:upper}, run these commands
+from its \code{formal/} directory using the pinned toolchain.
+{\small\begin{verbatim}
+lake -f lakefile.release.toml build
+lake env leanchecker --fresh certificates.CountingThetaWidth
+\end{verbatim}
+}
+
+The project pins Lean 4.35.0. The mathlib revision is
+\href{https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679}{\code{56a005855ea1}};
+the manifest gives the full commit ID for every package.
+The \(11/20\) all-machine and counting proofs reach 3,439 and 3,542 project
+declarations. The square-root versions reach 3,434 and 3,540; the former is
+\code{SquareRoot.AllOrderSAT.lower\_bound}. All four passed fresh kernel replay.
+The two-sided counting theorem also passed fresh kernel replay. Its proof
+reaches 3,563 project declarations, including both the physical lower bound
+and the finite partition estimate. For the earlier lower bounds, the
+isolated rebuild compiled 2,808 modules from nine locked repositories and
+308 project modules. Its audit checked 6,269 declarations. The ordinary and
+isolated builds gave the same dependency set for each of those four roots. The only axioms
+used are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The proof archive includes a guide to reproducing the checks and locating
+the declarations used by each root. Fresh replay here uses the Lean
+kernel in an empty environment~\cite{lean}.
+
+Finite tests compare 297 exact rational forward differences with direct
+Cauchy evaluation. On an independent two-packet fixture with shared Eq2 bits
+and a signed clause, global interpolation and packetwise extraction agree
+on all \(16\cdot81=1296\) entries, of which 576 are nonzero.
+The balanced-cut regression computes 59,136 cuts and 262,144 principal
+determinants. Output hashes and the corresponding scripts accompany the
+formal sources.
+
+The lower bound concerns the representation of this Newton array under
+oblivious linear reading. The CNF construction can have simple connected
+components before interpolation. Grouping their ports in common packets at
+the deformation point produces the array analyzed here. The complexity of
+deciding or counting the formula with an unrestricted algorithm is a
+different question.
+
+\paragraph{Use of generative AI.}
+OpenAI's Codex was used in developing proof strategies and mathematical
+arguments, writing the Lean formalization and finite-check programs, and
+drafting and revising the manuscript. The kernel replay checks the
+formal statements listed above. The correspondence between those
+statements, the Newton coefficient array and the source contraction is
+set out in Sections~1 and~2.
+
+\begin{samepage}
+\section*{Chinese abstract}
+{\zh\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+研究布尔张量收缩中一个子网络的精确批量求值问题。将跨组行核写成整数半格上的
+Newton 展开，对每个合法指数元组，分别在每个包中提取目标系数，再对共享列比特和
+满足子句、等值约束的行端口求和。对每个 \(u\ge2^{72}\)，由公式给出根网络边数 \(M\)，
+并通过有限搜索选取一个合法布局。在该布局中，保留模式的每个平衡切分都有大二元秩。
+沿全部模式的任意读取顺序，读到恰好一半保留模式时，相应前缀的系数矩阵迫使
+线性递推宽度至少为 \(2^{3M/(35\cdot2^{85}\sqrt u)}\)。
+证明对实际环空间的四个独立均匀向量联合计数，再将秩下界转移到共享端口、带符号行
+和有限精度系数环。在精确模型计数规定的输入精度下，对可行指数词计数给出上界
+\(2^{136M/\sqrt u}\)。Lean 4 已验证同一布局上每种顺序的最小宽度均为
+\(2^{\Theta(M/\sqrt u)}\)。\par}
+\end{samepage}
+
+\appendix
+\section{Valuation and finite controls}
+At \(T=2L+1\), evaluating the consecutive factors of the grid polynomial gives
+\[
+ \left|\frac{C(2L+1)}{C'(0)}\right|
+   =\frac{(3L+1)!}{(L+1)!\,L!\,(L-1)!}.
+\]
+For \(L=2^a\ge4\), the four factorial valuations in this order are
+\(3L-2,L-1,L-1,L-1-a\), by \(v_2(n!)=n-s_2(n)\), where \(s_2\)
+counts the ones in the binary expansion. Subtraction gives \(a+1\).
+Every factor \(T+x-y_0-2h\) on a crossing half-grid is odd, so the
+forward difference contributes exactly the additional \(b+v_2(b!)\).
+
+One rank control uses each vector of \(\F^4\) once. Of the
+\(\binom{16}{8}=12{,}870\) balanced masks, an eight-element side has rank
+three precisely when it is one of the fifteen linear hyperplanes.
+Its complementary affine coset spans the full space. Counting both
+orientations gives 30 masks of joint rank seven and 12,840 of rank eight.
+On the \(2\times2\) torus with two slots per packet, direct and inventory
+counts agree on all 1,984 layout and four-space pairs. Exactly 64 pairs
+each admit two active-far witnesses. Thus existence has probability \(1/31\)
+and the expected witness count is \(2/31\). The underlying matrices and
+reproduction commands accompany the archive.
+
+\begin{thebibliography}{9}
+\bibitem{openai} OpenAI, \emph{The Exponential Time Hypothesis is False},
+October 2026. \href{https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}{Preprint and source at the checked revision}.
+\bibitem{contraction} OpenAI, \emph{Proof of the contraction theorem}, quantitative appendix
+to~\cite{openai}. \href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/build/quantitative-contraction.tex}{Source of the packet and child definitions}.
+\bibitem{nisan} N. Nisan, \emph{Lower bounds for non-commutative computation},
+STOC 1991, 410--418. \href{https://doi.org/10.1145/103418.103462}{doi:10.1145/103418.103462}.
+\bibitem{kashyap} N. Kashyap, \emph{Matroid Pathwidth and Code Trellis Complexity},
+SIAM J. Discrete Math. 22 (2008), 256--272.
+\href{https://doi.org/10.1137/070691152}{doi:10.1137/070691152}.
+\bibitem{kns} N. Kayal, V. Nair and C. Saha, \emph{Separation Between
+Read-once Oblivious Algebraic Branching Programs (ROABPs) and Multilinear
+Depth Three Circuits}, STACS 2016, article 46.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2016.46}{doi:10.4230/LIPIcs.STACS.2016.46}.
+\bibitem{readk} M. Anderson, M. A. Forbes, R. Saptharishi, A. Shpilka
+and B. L. Volk, \emph{Identity Testing and Lower Bounds for Read-\(k\)
+Oblivious Algebraic Branching Programs}, CCC 2016, article 30.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2016.30}{doi:10.4230/LIPIcs.CCC.2016.30}.
+\bibitem{oseledets} I. V. Oseledets, \emph{Tensor-Train Decomposition},
+SIAM J. Sci. Comput. 33 (2011), 2295--2317. \href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
+\bibitem{lean} Lean Language Reference, \emph{Validating a Lean Proof}.
+\url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}.
+\end{thebibliography}
+\end{document}

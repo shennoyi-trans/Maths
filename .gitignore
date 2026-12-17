@@ -1,0 +1,24 @@
+# Local research tree. Only curated snapshots belong in the public repository.
+/eth_research/
+
+# Lean and Python build environments
+.lake/
+toolchains/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+.venv/
+
+# TeX build products
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+newton-width/paper/main.pdf
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+{
+  "status": "finite audit",
+  "rows": [
+    {
+      "e": 0,
+      "tile_shift": -5,
+      "degree_max": 32,
+      "degree_32_valuation": 73
+    },
+    {
+      "e": 0,
+      "tile_shift": 0,
+      "degree_max": 32,
+      "degree_32_valuation": 73
+    },
+    {
+      "e": 0,
+      "tile_shift": 11,
+      "degree_max": 32,
+      "degree_32_valuation": 73
+    },
+    {
+      "e": 1,
+      "tile_shift": -5,
+      "degree_max": 32,
+      "degree_32_valuation": 74
+    },
+    {
+      "e": 1,
+      "tile_shift": 0,
+      "degree_max": 32,
+      "degree_32_valuation": 74
+    },
+    {
+      "e": 1,
+      "tile_shift": 11,
+      "degree_max": 32,
+      "degree_32_valuation": 74
+    },
+    {
+      "e": 2,
+      "tile_shift": -5,
+      "degree_max": 32,
+      "degree_32_valuation": 75
+    },
+    {
+      "e": 2,
+      "tile_shift": 0,
+      "degree_max": 32,
+      "degree_32_valuation": 75
+    },
+    {
+      "e": 2,
+      "tile_shift": 11,
+      "degree_max": 32,
+      "degree_32_valuation": 75
+    }
+  ],
+  "exact_coefficients": 297,
+  "sources": {
+    "experiments/source_row_read.py": "4a2109721accc1b2d99d06c8dfca784ec61cbb170548d0ab5ba0a770fff77cd6",
+    "formal/certificates/CrossingRowRead.lean": "fbbd216db9d429029ca931a2c58dc16c62082a286c2ccbc4cf392d6307409889",
+    "formal/certificates/CauchyDiagonal.lean": "575a085b9f38248fd04c7348b2821fc875acc57fbd0ebfa5e4fb3f1d3d43d7db"
+  }
+}

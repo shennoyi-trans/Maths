@@ -1,0 +1,15 @@
+{
+  "status": "finite audit",
+  "packet_length": 4,
+  "shared_column_bits": 2,
+  "source_patterns": 16,
+  "target_patterns": 81,
+  "entries": 1296,
+  "nonzero_entries": 576,
+  "rational_entries_sha256": "945b2c730beeef159132d61f6d029a0bc04dfcf93e78b5f8ea45cedccf7a2993",
+  "files": {
+    "experiments/packetwise_child_read.py": "0ca7acc24f0da721c6f455c7f1e6485edd414dbe474b1731336edfeaaea20a33",
+    "formal/certificates/Packetwise.lean": "bfb96f24c888cbca7b9107ad97468ddec0ebe4ff6ceca711fe24025b18e9cd50",
+    "formal/certificates/PhysicalChildArray.lean": "c35ae20128b4698157035618cf21ca1a12f454f80ea438f80ce2b9412208acd7"
+  }
+}

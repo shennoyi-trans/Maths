@@ -1,0 +1,14 @@
+import certificates.AllOrderSAT
+import certificates.CountingSATWidth
+import certificates.UniquePacketNewton
+import certificates.UniformPlaneTail
+import certificates.SquareRootWidth
+import certificates.CountingThetaWidth
+
+#check ElevenTwenty.AllOrderSAT.lower_bound
+#check ElevenTwenty.CountingSATWidth.installed
+#check ElevenTwenty.UniquePacketNewton.identifies
+#check ElevenTwenty.UniquePacketNewton.valuation
+#check ElevenTwenty.UniformPlaneTail.active_far_eight
+#check ElevenTwenty.SquareRoot.counting
+#check ElevenTwenty.CountingThetaWidth.counting

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+# The proof snapshot has mixed line endings. SHA256SUMS covers raw bytes.
+newton-width/proof/** -text
+newton-width/paper/main.tex -text
+newton-width/paper/00README.json -text
