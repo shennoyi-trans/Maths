@@ -1,0 +1,138 @@
+{
+  "status": "finite checks",
+  "root_gadget": {
+    "degrees": {
+      "3": 42,
+      "2": 7
+    },
+    "unscaled_per_gadget": 3363432789843,
+    "unused_per_gadget": 91
+  },
+  "samples": [
+    {
+      "t": 1,
+      "z": 0,
+      "P": 9,
+      "value": 292,
+      "valid_weight_words": 374,
+      "binary_assignments": 608,
+      "nonzero_terms": 1,
+      "max_inner_precision": 16
+    },
+    {
+      "t": 1,
+      "z": 0,
+      "P": 24,
+      "value": 4748068,
+      "valid_weight_words": 47463,
+      "binary_assignments": 96832,
+      "nonzero_terms": 1,
+      "max_inner_precision": 21
+    },
+    {
+      "t": 1,
+      "z": 0,
+      "P": 48,
+      "value": 32297353507620,
+      "valid_weight_words": 128881,
+      "binary_assignments": 238144,
+      "nonzero_terms": 1,
+      "max_inner_precision": 22
+    },
+    {
+      "t": 1,
+      "z": 1,
+      "P": 9,
+      "value": 416,
+      "valid_weight_words": 374,
+      "binary_assignments": 608,
+      "nonzero_terms": 6,
+      "max_inner_precision": 16
+    },
+    {
+      "t": 1,
+      "z": 1,
+      "P": 24,
+      "value": 1159072,
+      "valid_weight_words": 47463,
+      "binary_assignments": 96832,
+      "nonzero_terms": 114,
+      "max_inner_precision": 21
+    },
+    {
+      "t": 1,
+      "z": 1,
+      "P": 48,
+      "value": 4983387959200,
+      "valid_weight_words": 128881,
+      "binary_assignments": 238144,
+      "nonzero_terms": 2215,
+      "max_inner_precision": 22
+    },
+    {
+      "t": -3,
+      "z": 2,
+      "P": 9,
+      "value": 60,
+      "valid_weight_words": 374,
+      "binary_assignments": 608,
+      "nonzero_terms": 5,
+      "max_inner_precision": 16
+    },
+    {
+      "t": -3,
+      "z": 2,
+      "P": 24,
+      "value": 1319484,
+      "valid_weight_words": 47463,
+      "binary_assignments": 96832,
+      "nonzero_terms": 61,
+      "max_inner_precision": 21
+    },
+    {
+      "t": -3,
+      "z": 2,
+      "P": 48,
+      "value": 194675870016060,
+      "valid_weight_words": 128881,
+      "binary_assignments": 238144,
+      "nonzero_terms": 1347,
+      "max_inner_precision": 22
+    },
+    {
+      "t": 5,
+      "z": -1,
+      "P": 9,
+      "value": 142,
+      "valid_weight_words": 374,
+      "binary_assignments": 608,
+      "nonzero_terms": 4,
+      "max_inner_precision": 16
+    },
+    {
+      "t": 5,
+      "z": -1,
+      "P": 24,
+      "value": 11544718,
+      "valid_weight_words": 47463,
+      "binary_assignments": 96832,
+      "nonzero_terms": 134,
+      "max_inner_precision": 21
+    },
+    {
+      "t": 5,
+      "z": -1,
+      "P": 48,
+      "value": 64140566603918,
+      "valid_weight_words": 128881,
+      "binary_assignments": 238144,
+      "nonzero_terms": 2245,
+      "max_inner_precision": 22
+    }
+  ],
+  "sha256": {
+    "experiments/joint_scalar.py": "9beb6274c70984d21cda45cf475b8f44cde2a418a897ef2942b5277fa629c091",
+    "formal/certificates/RepairedCatalogue.lean": "4e957de6e7b83e87c7d3180ce773d0a626ac56f50f3e0d8bd8f8ed9d93809061",
+    "sources/openai_quantitative_contraction.tex": "10914f7bc5895eb94048adecded34229865b63e7fe4914abd4d5482c59e6d952"
+  }
+}

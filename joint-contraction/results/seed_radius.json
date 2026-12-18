@@ -1,0 +1,28 @@
+{
+  "transport": {
+    "real": 38,
+    "slots": 48,
+    "smoothed_bound": 32,
+    "flip": 64,
+    "paths": 810000,
+    "composed_rows": 4096
+  },
+  "geometry": {
+    "walks": 84,
+    "colors": 31,
+    "radius": 1,
+    "d": 4
+  },
+  "mask_hist": {
+    "0": 1,
+    "1": 15130,
+    "2": 46124,
+    "3": 4264,
+    "4": 16
+  },
+  "sha256": {
+    "experiments/seed_radius.py": "73041f9949dd98c97be7ba88ba2e543142a78cfac76aa014b38d601a650ad94e",
+    "paper/seed-radius.md": "38d5442bdd5af6b0e67ea3a95f56d0157c530eaf010893b9ece568019e732ee7",
+    "paper/column-bridge.md": "cc608684874e2846a5e62e7ec303aa09d3c7c7b746b2170cfba968bf83ecaf0e"
+  }
+}

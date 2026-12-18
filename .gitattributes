@@ -4,3 +4,8 @@
 newton-width/proof/** -text
 newton-width/paper/main.tex -text
 newton-width/paper/00README.json -text
+# Joint contraction records bind source and input files by byte digest.
+joint-contraction/experiments/** -text
+joint-contraction/paper/** -text
+joint-contraction/results/** -text
+joint-contraction/history/** -text

@@ -4,6 +4,12 @@
 
 本仓库收录数学研究成果、形式化证明和可复现实验。
 
+## 联合收缩与 SAT 精确计数
+
+2026 年 12 月 14 至 18 日研究笔记 · [中文导读](joint-contraction/README.zh-CN.md) · [结论与开放问题](joint-contraction/RESEARCH_STATUS.md) · [46 份笔记索引](joint-contraction/INDEX.md)
+
+当目标是最终解数时，哪些中间信息可以在求和时抵消？这批笔记研究单环归约、精度成本和特殊接线上的精确算法，分别标明书面证明、计算辅助论证和有限核验。下文的 Lean 验证范围限于 Newton 宽度项目。
+
 ## 布尔张量收缩中 Newton 系数的全顺序宽度下界
 
 2026 年 11 月 14 日稿 · [论文源码](newton-width/paper/main.tex) · [原始文献及版本](newton-width/proof/sources/quantitative-provenance.md)

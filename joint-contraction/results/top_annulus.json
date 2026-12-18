@@ -1,0 +1,1769 @@
+{
+  "status": "finite Laurent, exact residue, and nullity checks",
+  "tests": [
+    {
+      "L": 4,
+      "slots": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3,
+        6,
+        7
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-87744",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 4,
+          "bound": 4,
+          "valuation": 4,
+          "A": "439390755952/6834375",
+          "mod128": 16
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3,
+        6,
+        7
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 5,
+          "A": "-177184",
+          "mod128": 96
+        },
+        {
+          "j": 1,
+          "kernel": 4,
+          "bound": 4,
+          "valuation": 4,
+          "A": "725520049072/6834375",
+          "mod128": 80
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-52566144",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-2081552386168319190804234946624/84603593975081978671875",
+          "mod128": 64
+        },
+        {
+          "j": 2,
+          "kernel": 4,
+          "bound": 4,
+          "valuation": 4,
+          "A": "16216951372200526309118855792/500612982101076796875",
+          "mod128": 80
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-71139648",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-2870019118976077893970937615744/84603593975081978671875",
+          "mod128": 0
+        },
+        {
+          "j": 2,
+          "kernel": 4,
+          "bound": 4,
+          "valuation": 4,
+          "A": "19568240995872687449966430832/500612982101076796875",
+          "mod128": 80
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        7,
+        1,
+        0,
+        4,
+        3,
+        5,
+        2,
+        6
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "-24",
+          "mod128": 104
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        7,
+        1,
+        0,
+        4,
+        3,
+        5,
+        2,
+        6
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "-344",
+          "mod128": 40
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        6,
+        0,
+        7,
+        5,
+        1,
+        2,
+        4,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "44",
+          "mod128": 44
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        6,
+        0,
+        7,
+        5,
+        1,
+        2,
+        4,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-338",
+          "mod128": 46
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        5,
+        1,
+        4,
+        7,
+        0,
+        2,
+        6,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "36",
+          "mod128": 36
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        5,
+        1,
+        4,
+        7,
+        0,
+        2,
+        6,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "-316",
+          "mod128": 68
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        3,
+        null,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        6,
+        7,
+        null,
+        0,
+        4
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 3,
+          "A": "8",
+          "mod128": 8
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        3,
+        null,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        6,
+        7,
+        null,
+        0,
+        4
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "-60",
+          "mod128": 68
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        null,
+        null,
+        5,
+        null,
+        0,
+        null,
+        3,
+        4,
+        null,
+        6,
+        7,
+        null,
+        null,
+        2,
+        1,
+        null
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        null,
+        null,
+        5,
+        null,
+        0,
+        null,
+        3,
+        4,
+        null,
+        6,
+        7,
+        null,
+        null,
+        2,
+        1,
+        null
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "-3",
+          "mod128": 125
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        null,
+        0,
+        null,
+        null,
+        7,
+        3,
+        null,
+        2,
+        null,
+        null,
+        null,
+        6,
+        null,
+        1,
+        5,
+        4
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-2",
+          "mod128": 126
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "slots": [
+        null,
+        0,
+        null,
+        null,
+        7,
+        3,
+        null,
+        2,
+        null,
+        null,
+        null,
+        6,
+        null,
+        1,
+        5,
+        4
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 4,
+          "A": "-16",
+          "mod128": 112
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        0,
+        5,
+        7,
+        2,
+        4,
+        6,
+        1,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-98248",
+          "mod128": 56
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "57003500414/759375",
+          "mod128": 34
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        0,
+        5,
+        7,
+        2,
+        4,
+        6,
+        1,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-200472",
+          "mod128": 104
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "33187679828/253125",
+          "mod128": 68
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        7,
+        5,
+        0,
+        2,
+        1,
+        4,
+        6,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-98248",
+          "mod128": 56
+        },
+        {
+          "j": 1,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "513414142276/6834375",
+          "mod128": 28
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        7,
+        5,
+        0,
+        2,
+        1,
+        4,
+        6,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-200472",
+          "mod128": 104
+        },
+        {
+          "j": 1,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "828202898716/6834375",
+          "mod128": 4
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        6,
+        5,
+        1,
+        2,
+        3,
+        4,
+        7,
+        0
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-87744",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "458674425016/6834375",
+          "mod128": 8
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        6,
+        5,
+        1,
+        2,
+        3,
+        4,
+        7,
+        0
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-178304",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "729332782216/6834375",
+          "mod128": 56
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        null,
+        null,
+        null,
+        6,
+        3,
+        null,
+        null,
+        null,
+        7,
+        5,
+        0,
+        4,
+        1,
+        null,
+        null,
+        2
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "1062",
+          "mod128": 38
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "-2021833/3375",
+          "mod128": 121
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        null,
+        null,
+        null,
+        6,
+        3,
+        null,
+        null,
+        null,
+        7,
+        5,
+        0,
+        4,
+        1,
+        null,
+        null,
+        2
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-662",
+          "mod128": 106
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 2,
+          "A": "-38092/1125",
+          "mod128": 36
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        3,
+        0,
+        null,
+        4,
+        null,
+        7,
+        null,
+        6,
+        1,
+        null,
+        null,
+        5,
+        null,
+        null,
+        2,
+        null
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 1,
+          "valuation": 2,
+          "A": "396",
+          "mod128": 12
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-285086/1125",
+          "mod128": 58
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        3,
+        0,
+        null,
+        4,
+        null,
+        7,
+        null,
+        6,
+        1,
+        null,
+        null,
+        5,
+        null,
+        null,
+        2,
+        null
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 2,
+          "bound": 1,
+          "valuation": 2,
+          "A": "-452",
+          "mod128": 60
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "70/9",
+          "mod128": 22
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        null,
+        0,
+        null,
+        null,
+        null,
+        5,
+        null,
+        7,
+        1,
+        null,
+        4,
+        6,
+        null,
+        3,
+        null,
+        2
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "100",
+          "mod128": 100
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "449693/3375",
+          "mod128": 115
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "slots": [
+        null,
+        0,
+        null,
+        null,
+        null,
+        5,
+        null,
+        7,
+        1,
+        null,
+        4,
+        6,
+        null,
+        3,
+        null,
+        2
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "-604",
+          "mod128": 36
+        },
+        {
+          "j": 1,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "957643/1125",
+          "mod128": 111
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        7,
+        2,
+        1,
+        4,
+        6,
+        0,
+        5,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-52566144",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-26820372057205150404882501272/1044488814507184921875",
+          "mod128": 120
+        },
+        {
+          "j": 2,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 6,
+          "A": "87788278771550845607559232/3034018073339859375",
+          "mod128": 64
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        7,
+        2,
+        1,
+        4,
+        6,
+        0,
+        5,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-71139648",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-2902757205142449288522675621832/84603593975081978671875",
+          "mod128": 104
+        },
+        {
+          "j": 2,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "10167588885364253392834964/275819824849078125",
+          "mod128": 100
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        2,
+        0,
+        5,
+        6,
+        1,
+        4,
+        3,
+        7
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-52566144",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-2196733106776052905969222720312/84603593975081978671875",
+          "mod128": 24
+        },
+        {
+          "j": 2,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 3,
+          "A": "16871764620292318252440441784/500612982101076796875",
+          "mod128": 40
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        2,
+        0,
+        5,
+        6,
+        1,
+        4,
+        3,
+        7
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-71139648",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-2885266411800923503847612144072/84603593975081978671875",
+          "mod128": 104
+        },
+        {
+          "j": 2,
+          "kernel": 2,
+          "bound": 2,
+          "valuation": 2,
+          "A": "21977335304034077873167520644/500612982101076796875",
+          "mod128": 12
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        2,
+        6,
+        4,
+        7,
+        1,
+        5,
+        0,
+        3
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 7,
+          "A": "-52566144",
+          "mod128": 0
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 5,
+          "A": "-194501246116173096833542897312/7691235815916543515625",
+          "mod128": 96
+        },
+        {
+          "j": 2,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "16725394427591586789152594264/500612982101076796875",
+          "mod128": 8
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        2,
+        6,
+        4,
+        7,
+        1,
+        5,
+        0,
+        3
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 4,
+          "bound": 2,
+          "valuation": 6,
+          "A": "-71139648",
+          "mod128": 64
+        },
+        {
+          "j": 1,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-263331777591662934068680740472/7691235815916543515625",
+          "mod128": 72
+        },
+        {
+          "j": 2,
+          "kernel": 3,
+          "bound": 3,
+          "valuation": 3,
+          "A": "21915503848612723076178763544/500612982101076796875",
+          "mod128": 72
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        null,
+        5,
+        6,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        7,
+        3,
+        0,
+        null,
+        1
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-104184",
+          "mod128": 8
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "-12301953024338612/82046671875",
+          "mod128": 68
+        },
+        {
+          "j": 2,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-127897121697242/1302328125",
+          "mod128": 30
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        null,
+        5,
+        6,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        7,
+        3,
+        0,
+        null,
+        1
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-226328",
+          "mod128": 104
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "-22890278818237676/82046671875",
+          "mod128": 92
+        },
+        {
+          "j": 2,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-743048108638418/3906984375",
+          "mod128": 66
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        1,
+        4,
+        null,
+        null,
+        6,
+        3,
+        null,
+        null,
+        null,
+        0,
+        null,
+        5,
+        2,
+        null,
+        7,
+        null
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-98248",
+          "mod128": 56
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "105367137496814/656373375",
+          "mod128": 18
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "106499768604401/656373375",
+          "mod128": 15
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        1,
+        4,
+        null,
+        null,
+        6,
+        3,
+        null,
+        null,
+        null,
+        0,
+        null,
+        5,
+        2,
+        null,
+        7,
+        null
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 3,
+          "A": "-200472",
+          "mod128": 104
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 2,
+          "A": "16590892547804/72930375",
+          "mod128": 68
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 2,
+          "A": "16792557539332/72930375",
+          "mod128": 92
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        4,
+        5,
+        7,
+        6,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        1,
+        null,
+        2,
+        0,
+        null
+      ],
+      "negative": 0,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 2,
+          "A": "-124956",
+          "mod128": 100
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 3,
+          "A": "-468902900883185992/3016973334375",
+          "mod128": 8
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "-10169666334323/105249375",
+          "mod128": 19
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "1",
+          "mod128": 1
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "slots": [
+        4,
+        5,
+        7,
+        6,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        1,
+        null,
+        2,
+        0,
+        null
+      ],
+      "negative": 1,
+      "rows": [
+        {
+          "j": 0,
+          "kernel": 3,
+          "bound": 2,
+          "valuation": 2,
+          "A": "-278388",
+          "mod128": 12
+        },
+        {
+          "j": 1,
+          "kernel": 1,
+          "bound": 1,
+          "valuation": 1,
+          "A": "-14991370090494394/91423434375",
+          "mod128": 10
+        },
+        {
+          "j": 2,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": 0,
+          "A": "-94278548393539/736745625",
+          "mod128": 69
+        },
+        {
+          "j": 3,
+          "kernel": 0,
+          "bound": 0,
+          "valuation": null,
+          "A": "0",
+          "mod128": 0
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "experiments/top_annulus.py": "306f56761b47ce6961bfc00d4628cd097c5079c32a333f41935e47455c2f7ea3",
+    "experiments/shift_residues.py": "9760175c222ee27402f524edf301539c87c8c26a5f9fe17897ff39cb369b8bf0"
+  }
+}

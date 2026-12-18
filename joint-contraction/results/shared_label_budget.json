@@ -1,0 +1,127 @@
+{
+  "constants": {
+    "eta": "1/100000000000",
+    "minimum_bits": 4194304,
+    "saved_positions": 316
+  },
+  "padding": {
+    "slot_overhead": "16/9",
+    "real_symmetrization_ratio": "8",
+    "scope": "shared cubic incidences, exchange and padding only, no balance"
+  },
+  "codes": [
+    {
+      "keep": [
+        0,
+        1
+      ],
+      "clip": false,
+      "mass": "1823034733453415175286207/334731302496000000000000000",
+      "label_matching_triples": 13824
+    },
+    {
+      "keep": [],
+      "clip": true,
+      "mass": "1/1528823808",
+      "label_matching_triples": 216
+    },
+    {
+      "keep": [
+        0
+      ],
+      "clip": true,
+      "mass": "18282428741531102241811091183/55833176636675051023761408000000000",
+      "label_matching_triples": 13824
+    },
+    {
+      "keep": [
+        1
+      ],
+      "clip": true,
+      "mass": "2888113242879597651250794261263/258486928873495606591488000000000000",
+      "label_matching_triples": 13824
+    },
+    {
+      "keep": [
+        0,
+        1
+      ],
+      "clip": true,
+      "mass": "864448472036417041508284235605783/2875319994335606341632000000000000000",
+      "label_matching_triples": 157464
+    }
+  ],
+  "structured": {
+    "syndrome_packets": 262144,
+    "nonlinear_decodings": 9216
+  },
+  "exchange": [
+    {
+      "packets": [
+        [
+          0,
+          7
+        ]
+      ],
+      "mixed": 124,
+      "conditional_tests": 496
+    },
+    {
+      "packets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "mixed": 150,
+      "conditional_tests": 496
+    },
+    {
+      "packets": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "mixed": 200,
+      "conditional_tests": 464
+    }
+  ],
+  "sha256": {
+    "experiments/shared_label_budget.py": "70c513b8b60beaecec4ec13aede817b618bc664ce5e19ad2a43b9b5155a29dfe",
+    "paper/shared-label-budget.md": "1fa57d98c12605bef1ffbb27ae77ce2f62f407f4eeb3a40a9abbb3d4b4c9ea21",
+    "sources/openai_quantitative_contraction.tex": "10914f7bc5895eb94048adecded34229865b63e7fe4914abd4d5482c59e6d952"
+  }
+}

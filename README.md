@@ -2,7 +2,13 @@
 
 [中文说明](README.zh-CN.md) · [Paper (PDF)](newton-width/paper/newton-width.pdf) · [Lean theorem](newton-width/proof/formal/certificates/CountingThetaWidth.lean#L96) · [Reproduction guide](newton-width/proof/README.md)
 
-This repository collects mathematical research with machine-checked proofs and reproducible computations.
+This repository collects mathematical research with reproducible computations. Each project identifies the evidence for its results.
+
+## Joint contraction and exact SAT counting
+
+**Research notes, 14–18 December 2026** · [Overview](joint-contraction/README.md) · [Claims and open problems](joint-contraction/RESEARCH_STATUS.md) · [Index of 46 notes](joint-contraction/INDEX.md)
+
+What can cancel when the computation needs only a total count? This collection studies reductions to a single ring, precision costs and exact algorithms for structured signed networks. It separates written proofs, computer-assisted arguments and finite tests. The Lean verification below applies to the Newton-width project.
 
 ## An all-order width lower bound for Newton coefficients in Boolean tensor contraction
 

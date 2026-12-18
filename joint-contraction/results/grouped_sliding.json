@@ -1,0 +1,168 @@
+{
+  "counts": {
+    "raw": 106,
+    "paths_Q": 1816,
+    "paths_F2": 1816,
+    "cycle4_dim1": 64,
+    "cycle6_dim1": 512,
+    "cycle8": 4096,
+    "disconnected": 48
+  },
+  "grouped": {
+    "2_3_1": 32,
+    "2_3_2": 16,
+    "2_4_1": 8,
+    "3_3_1": 96,
+    "3_4_1": 80,
+    "3_3_2": 24,
+    "3_5_1": 8
+  },
+  "precision": {
+    "mod4_content1": 6,
+    "mod4_content2": 6,
+    "mod8_content1": 6,
+    "mod8_content2": 6,
+    "mod9_content1": 6,
+    "mod9_content3": 6,
+    "cycle10_p2": 8,
+    "cycle10_p3": 8,
+    "cycle10_p5": 8,
+    "cycle12_p2": 8,
+    "cycle12_p3": 8,
+    "cycle12_p5": 8
+  },
+  "graphs": [
+    {
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "checks": {
+        "partitions": 203,
+        "small_degree": 194,
+        "cubic": 19
+      },
+      "best": {
+        "r": 2,
+        "C": 1,
+        "groups": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "checks": {
+        "partitions": 4140,
+        "small_degree": 3128,
+        "cubic": 460
+      },
+      "best": {
+        "r": 4,
+        "C": 2,
+        "groups": [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "sha256": {
+    "experiments/grouped_sliding.py": "61bfdab6a601167e7a6e6f7d306a302083d65537350fcccc790ead187d5c3265",
+    "paper/grouped-sliding.md": "e7de1d36775871cd801fb61d0a7e301c23440f4bab1cc043bbc7c2efdd22ca46"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "test": {
+    "ungrouped": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "paired": 2
+  },
+  "cycle": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "networks": [
+    {
+      "name": "parallel",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lengths": [
+        1,
+        2,
+        3
+      ],
+      "seed": 31,
+      "values": 216,
+      "direct": [
+        -2,
+        17,
+        7
+      ],
+      "linked": [
+        -2,
+        17,
+        7
+      ],
+      "connected_sets": 3,
+      "max_touched_per_correction": 2.0
+    },
+    {
+      "name": "tetrahedron",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "lengths": [
+        1,
+        2
+      ],
+      "seed": 32,
+      "values": 729,
+      "direct": [
+        4,
+        -13,
+        -34,
+        -199,
+        20
+      ],
+      "linked": [
+        4,
+        -13,
+        -34
+      ],
+      "connected_sets": 15,
+      "max_touched_per_correction": 4.0
+    },
+    {
+      "name": "tetrahedron",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "lengths": [
+        1,
+        3
+      ],
+      "seed": 33,
+      "values": 4096,
+      "direct": [
+        -2,
+        30,
+        -89,
+        -268,
+        -299
+      ],
+      "linked": [
+        -2,
+        30,
+        -89
+      ],
+      "connected_sets": 15,
+      "max_touched_per_correction": 4.0
+    },
+    {
+      "name": "bipartite",
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "lengths": [
+        1,
+        2
+      ],
+      "seed": 34,
+      "values": 19683,
+      "direct": [
+        -4,
+        -23,
+        -29,
+        -784,
+        -334,
+        -640,
+        -619
+      ],
+      "linked": [
+        -4,
+        -23,
+        -29
+      ],
+      "connected_sets": 55,
+      "max_touched_per_correction": 4.0
+    }
+  ],
+  "sha256": {
+    "experiments/sliding_channels.py": "0754cf48e66f67274a8ee1179526b0b36e45b291f45e9cb9fb4002fe72890805",
+    "experiments/paired_boundary.py": "77b0d012593d9417b9fd317e5de2e142f4bf8e8bcf8c0a869e51039e0682d6df",
+    "paper/sliding-channels.md": "87ad7b4ef900a51c4ef92693eba48a45f226fb8dc45126164c88ba5fed8a3abb"
+  }
+}

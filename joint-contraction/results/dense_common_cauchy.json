@@ -1,0 +1,391 @@
+{
+  "packet": [
+    {
+      "L": 2,
+      "words": 4,
+      "weights": [
+        {
+          "weight": 0,
+          "words": 1,
+          "least": 1,
+          "joint": 1,
+          "extra": 0
+        },
+        {
+          "weight": 1,
+          "words": 2,
+          "least": 3,
+          "joint": 3,
+          "extra": 0
+        },
+        {
+          "weight": 2,
+          "words": 1,
+          "least": 4,
+          "joint": 4,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "words": 36,
+      "weights": [
+        {
+          "weight": 0,
+          "words": 1,
+          "least": 1,
+          "joint": 1,
+          "extra": 0
+        },
+        {
+          "weight": 1,
+          "words": 2,
+          "least": 5,
+          "joint": 5,
+          "extra": 0
+        },
+        {
+          "weight": 2,
+          "words": 5,
+          "least": 5,
+          "joint": 5,
+          "extra": 0
+        },
+        {
+          "weight": 3,
+          "words": 6,
+          "least": 7,
+          "joint": 7,
+          "extra": 0
+        },
+        {
+          "weight": 4,
+          "words": 8,
+          "least": 10,
+          "joint": 11,
+          "extra": 1
+        },
+        {
+          "weight": 5,
+          "words": 6,
+          "least": 13,
+          "joint": 13,
+          "extra": 0
+        },
+        {
+          "weight": 6,
+          "words": 5,
+          "least": 13,
+          "joint": 13,
+          "extra": 0
+        },
+        {
+          "weight": 7,
+          "words": 2,
+          "least": 20,
+          "joint": 21,
+          "extra": 1
+        },
+        {
+          "weight": 8,
+          "words": 1,
+          "least": 18,
+          "joint": 18,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "words": 4900,
+      "weights": [
+        {
+          "weight": 0,
+          "words": 1,
+          "least": 1,
+          "joint": 1,
+          "extra": 0
+        },
+        {
+          "weight": 1,
+          "words": 2,
+          "least": 7,
+          "joint": 7,
+          "extra": 0
+        },
+        {
+          "weight": 2,
+          "words": 5,
+          "least": 7,
+          "joint": 7,
+          "extra": 0
+        },
+        {
+          "weight": 3,
+          "words": 10,
+          "least": 10,
+          "joint": 12,
+          "extra": 2
+        },
+        {
+          "weight": 4,
+          "words": 20,
+          "least": 9,
+          "joint": 9,
+          "extra": 0
+        },
+        {
+          "weight": 5,
+          "words": 32,
+          "least": 12,
+          "joint": 12,
+          "extra": 0
+        },
+        {
+          "weight": 6,
+          "words": 53,
+          "least": 16,
+          "joint": 16,
+          "extra": 0
+        },
+        {
+          "weight": 7,
+          "words": 78,
+          "least": 17,
+          "joint": 17,
+          "extra": 0
+        },
+        {
+          "weight": 8,
+          "words": 113,
+          "least": 18,
+          "joint": 18,
+          "extra": 0
+        },
+        {
+          "weight": 9,
+          "words": 150,
+          "least": 22,
+          "joint": 23,
+          "extra": 1
+        },
+        {
+          "weight": 10,
+          "words": 197,
+          "least": 23,
+          "joint": 26,
+          "extra": 3
+        },
+        {
+          "weight": 11,
+          "words": 240,
+          "least": 26,
+          "joint": 26,
+          "extra": 0
+        },
+        {
+          "weight": 12,
+          "words": 289,
+          "least": 25,
+          "joint": 25,
+          "extra": 0
+        },
+        {
+          "weight": 13,
+          "words": 326,
+          "least": 30,
+          "joint": 30,
+          "extra": 0
+        },
+        {
+          "weight": 14,
+          "words": 361,
+          "least": 31,
+          "joint": 31,
+          "extra": 0
+        },
+        {
+          "weight": 15,
+          "words": 378,
+          "least": 34,
+          "joint": 34,
+          "extra": 0
+        },
+        {
+          "weight": 16,
+          "words": 390,
+          "least": 34,
+          "joint": 34,
+          "extra": 0
+        },
+        {
+          "weight": 17,
+          "words": 378,
+          "least": 38,
+          "joint": 38,
+          "extra": 0
+        },
+        {
+          "weight": 18,
+          "words": 361,
+          "least": 40,
+          "joint": 43,
+          "extra": 3
+        },
+        {
+          "weight": 19,
+          "words": 326,
+          "least": 42,
+          "joint": 42,
+          "extra": 0
+        },
+        {
+          "weight": 20,
+          "words": 289,
+          "least": 43,
+          "joint": 44,
+          "extra": 1
+        },
+        {
+          "weight": 21,
+          "words": 240,
+          "least": 48,
+          "joint": 48,
+          "extra": 0
+        },
+        {
+          "weight": 22,
+          "words": 197,
+          "least": 48,
+          "joint": 48,
+          "extra": 0
+        },
+        {
+          "weight": 23,
+          "words": 150,
+          "least": 50,
+          "joint": 50,
+          "extra": 0
+        },
+        {
+          "weight": 24,
+          "words": 113,
+          "least": 52,
+          "joint": 54,
+          "extra": 2
+        },
+        {
+          "weight": 25,
+          "words": 78,
+          "least": 56,
+          "joint": 58,
+          "extra": 2
+        },
+        {
+          "weight": 26,
+          "words": 53,
+          "least": 57,
+          "joint": 57,
+          "extra": 0
+        },
+        {
+          "weight": 27,
+          "words": 32,
+          "least": 59,
+          "joint": 59,
+          "extra": 0
+        },
+        {
+          "weight": 28,
+          "words": 20,
+          "least": 61,
+          "joint": 61,
+          "extra": 0
+        },
+        {
+          "weight": 29,
+          "words": 10,
+          "least": 68,
+          "joint": 69,
+          "extra": 1
+        },
+        {
+          "weight": 30,
+          "words": 5,
+          "least": 68,
+          "joint": 70,
+          "extra": 2
+        },
+        {
+          "weight": 31,
+          "words": 2,
+          "least": 71,
+          "joint": 72,
+          "extra": 1
+        },
+        {
+          "weight": 32,
+          "words": 1,
+          "least": 70,
+          "joint": 70,
+          "extra": 0
+        }
+      ]
+    }
+  ],
+  "leading": [
+    {
+      "groups": 3,
+      "L": 16,
+      "h": 4,
+      "t": 9,
+      "order": 72,
+      "weight_per_edge": 20,
+      "selected_words": 4096,
+      "profile_valuation": 327,
+      "pair_integer": "5047920342338179344379139331011173294336578059141279857518714034731969143567797380467650461696",
+      "unit": "-37145/91",
+      "selected_max_valuation": 29
+    },
+    {
+      "groups": 4,
+      "L": 32,
+      "h": 4,
+      "t": 9,
+      "order": 128,
+      "weight_per_edge": 20,
+      "selected_words": 16777216,
+      "profile_valuation": 734,
+      "pair_integer": "5047920342338179344379139331011173294336578059141279857518714034731969143567797380467650461696",
+      "unit": "-5389901/310155",
+      "selected_max_valuation": 29
+    }
+  ],
+  "inventory": [
+    {
+      "r": 3,
+      "a": 4,
+      "h": 4,
+      "ports": 314928,
+      "padded": 419904,
+      "label_pairs": 6561,
+      "packet_pairs_per_crossing_pair": 1458
+    },
+    {
+      "r": 2,
+      "a": 5,
+      "h": 4,
+      "ports": 81920,
+      "padded": 131072,
+      "label_pairs": 1024,
+      "packet_pairs_per_crossing_pair": 512
+    }
+  ],
+  "status": "finite integer checks",
+  "sha256": {
+    "experiments/dense_common_cauchy.py": "d419360a542087335172b137130b00accf8e77b1def487ef58166a1aa1e6ec6e",
+    "experiments/joint_scalar.py": "9beb6274c70984d21cda45cf475b8f44cde2a418a897ef2942b5277fa629c091",
+    "sources/openai_quantitative_contraction.tex": "10914f7bc5895eb94048adecded34229865b63e7fe4914abd4d5482c59e6d952"
+  }
+}

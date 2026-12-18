@@ -1,0 +1,53 @@
+{
+  "data": [
+    {
+      "k": 2,
+      "legal": 1,
+      "independent": 0,
+      "disjoint": 0,
+      "diagonal": 0,
+      "equality": 0
+    },
+    {
+      "k": 3,
+      "legal": 2,
+      "independent": 0,
+      "disjoint": 0,
+      "diagonal": 0,
+      "equality": 0
+    },
+    {
+      "k": 4,
+      "legal": 13,
+      "independent": 4,
+      "disjoint": 0,
+      "diagonal": 0,
+      "equality": 0
+    },
+    {
+      "k": 5,
+      "legal": 80,
+      "independent": 24,
+      "disjoint": 8,
+      "diagonal": 0,
+      "equality": 0
+    },
+    {
+      "k": 6,
+      "legal": 579,
+      "independent": 236,
+      "disjoint": 80,
+      "diagonal": 0,
+      "equality": 0
+    },
+    {
+      "k": 7,
+      "legal": 4738,
+      "independent": 2272,
+      "disjoint": 992,
+      "diagonal": 0,
+      "equality": 0
+    }
+  ],
+  "source": "130e77e59aeff939b89770901e12efb14eda98aa4be52eb45b6e773b975396cf"
+}

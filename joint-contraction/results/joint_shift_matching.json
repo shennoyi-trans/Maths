@@ -1,0 +1,19 @@
+{
+  "forbidden": 105,
+  "cycles": 48,
+  "valid_counts": {
+    "24": 12,
+    "25": 48,
+    "30": 32,
+    "32": 12,
+    "48": 1
+  },
+  "c": "-37145/91",
+  "shifted_value": "212212601780839489173259074722292453127379207377468900642333486568175284551/22113743972843938840712550613441",
+  "binary_value": 7,
+  "status": "finite matching and shifted background check",
+  "sha256": {
+    "experiments/joint_shift_matching.py": "bc60a5ba39a7f0c24b5431a9a3ceee29729a0380d6f09c6e803e087d6ff1dc51",
+    "experiments/joint_scalar.py": "9beb6274c70984d21cda45cf475b8f44cde2a418a897ef2942b5277fa629c091"
+  }
+}
