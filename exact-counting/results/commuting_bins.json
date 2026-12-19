@@ -1,0 +1,109 @@
+{
+ "tests": {
+  "3": 24,
+  "4": 24,
+  "5": 24,
+  "6": 24,
+  "7": 24,
+  "8": 24,
+  "9": 24,
+  "10": 24,
+  "11": 24
+ },
+ "cases": [
+  {
+   "n": 64,
+   "D": 4,
+   "defects": 0,
+   "loss": 1024,
+   "bound": 1024,
+   "cost": 55,
+   "max_size": 16,
+   "parts": 12
+  },
+  {
+   "n": 64,
+   "D": 4,
+   "defects": 4,
+   "loss": 1090,
+   "bound": 1216,
+   "cost": 60,
+   "max_size": 16,
+   "parts": 14
+  },
+  {
+   "n": 64,
+   "D": 4,
+   "defects": 8,
+   "loss": 1156,
+   "bound": 1408,
+   "cost": 61,
+   "max_size": 16,
+   "parts": 15
+  },
+  {
+   "n": 144,
+   "D": 6,
+   "defects": 0,
+   "loss": 3456,
+   "bound": 3456,
+   "cost": 82,
+   "max_size": 36,
+   "parts": 11
+  },
+  {
+   "n": 144,
+   "D": 6,
+   "defects": 4,
+   "loss": 3566,
+   "bound": 4176,
+   "cost": 84,
+   "max_size": 36,
+   "parts": 12
+  },
+  {
+   "n": 144,
+   "D": 6,
+   "defects": 8,
+   "loss": 3676,
+   "bound": 4896,
+   "cost": 84,
+   "max_size": 36,
+   "parts": 12
+  },
+  {
+   "n": 256,
+   "D": 8,
+   "defects": 0,
+   "loss": 8192,
+   "bound": 8192,
+   "cost": 110,
+   "max_size": 64,
+   "parts": 12
+  },
+  {
+   "n": 256,
+   "D": 8,
+   "defects": 4,
+   "loss": 8346,
+   "bound": 9984,
+   "cost": 110,
+   "max_size": 64,
+   "parts": 12
+  },
+  {
+   "n": 256,
+   "D": 8,
+   "defects": 8,
+   "loss": 8500,
+   "bound": 11776,
+   "cost": 115,
+   "max_size": 64,
+   "parts": 13
+  }
+ ],
+ "hashes": {
+  "commuting_bins.py": "4303667a6033277ecb53f6574fa534ae22ebe58917887a5df3b2d5f04a8340ba",
+  "central_truth.py": "49049f1d96ef60f5817f203d7dc9bac427b68c63eb098b0381fa6fec370bb015"
+ }
+}

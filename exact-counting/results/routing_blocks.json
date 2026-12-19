@@ -1,0 +1,213 @@
+{
+ "tables": {
+  "pair": [
+   1,
+   0,
+   0,
+   1,
+   2,
+   2
+  ],
+  "single": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "turn": [
+   3,
+   0,
+   0,
+   3,
+   3,
+   3
+  ],
+  "A": [
+   3,
+   -6,
+   -6,
+   3,
+   0,
+   0
+  ],
+  "B": [
+   1,
+   -4,
+   -4,
+   1,
+   0,
+   0
+  ],
+  "opp": [
+   0,
+   -6,
+   -6,
+   0,
+   0,
+   0
+  ]
+ },
+ "tests": {
+  "pairs_and_singles": 4282,
+  "mixed": 114
+ },
+ "distribution": [
+  {
+   "turns": 0,
+   "hist": {
+    "1": 1
+   },
+   "mass": 1,
+   "orders": 1
+  },
+  {
+   "turns": 1,
+   "hist": {
+    "2": 1
+   },
+   "mass": 2,
+   "orders": 1
+  },
+  {
+   "turns": 2,
+   "hist": {
+    "3": 1,
+    "1": 1
+   },
+   "mass": 5,
+   "orders": 2
+  },
+  {
+   "turns": 3,
+   "hist": {
+    "4": 1,
+    "2": 5
+   },
+   "mass": 18,
+   "orders": 6
+  },
+  {
+   "turns": 4,
+   "hist": {
+    "5": 1,
+    "3": 15,
+    "1": 8
+   },
+   "mass": 84,
+   "orders": 24
+  },
+  {
+   "turns": 5,
+   "hist": {
+    "6": 1,
+    "4": 35,
+    "2": 84
+   },
+   "mass": 480,
+   "orders": 120
+  },
+  {
+   "turns": 6,
+   "hist": {
+    "7": 1,
+    "5": 70,
+    "3": 469,
+    "1": 180
+   },
+   "mass": 3240,
+   "orders": 720
+  },
+  {
+   "turns": 7,
+   "hist": {
+    "8": 1,
+    "6": 126,
+    "4": 1869,
+    "2": 3044
+   },
+   "mass": 25200,
+   "orders": 5040
+  },
+  {
+   "turns": 8,
+   "hist": {
+    "9": 1,
+    "7": 210,
+    "5": 5985,
+    "3": 26060,
+    "1": 8064
+   },
+   "mass": 221760,
+   "orders": 40320
+  }
+ ],
+ "formulas": [
+  {
+   "sites": 12,
+   "cycles": 3,
+   "visits": 1,
+   "total": -54,
+   "count": 1
+  },
+  {
+   "sites": 50,
+   "cycles": 7,
+   "visits": 4,
+   "total": 0,
+   "count": 0
+  },
+  {
+   "sites": 128,
+   "cycles": 13,
+   "visits": 32,
+   "total": 351387532108200960,
+   "count": 1
+  },
+  {
+   "sites": 128,
+   "cycles": 13,
+   "visits": 32,
+   "total": 351387532108200960,
+   "count": 1
+  },
+  {
+   "sites": 232,
+   "cycles": 21,
+   "visits": 512,
+   "total": 0,
+   "count": 0
+  },
+  {
+   "sites": 218,
+   "cycles": 21,
+   "visits": 512,
+   "total": -3528612189102993844323527884800,
+   "count": 3
+  },
+  {
+   "sites": 206,
+   "cycles": 19,
+   "visits": 256,
+   "total": 43563113445715973386710220800,
+   "count": 2
+  },
+  {
+   "sites": 308,
+   "cycles": 29,
+   "visits": 8192,
+   "total": 27559862261439829706081310714260529610752000,
+   "count": 7
+  }
+ ],
+ "hashes": {
+  "routing_blocks.py": "343f087d1e5595f35e0c67d78e0a2215fe6756a16e61162debe9817f6170e761",
+  "signed_central.json": "2870269347bcc82af2b302abc2fff1f74497775a001c7f72db62afa93bce76bb",
+  "signed_central.py": "2aa05a8c1d65076dbf3ece08e41b12ce4e80ef8df01d011e5ea5411943c9f175",
+  "mixed_routing.py": "59a5fe651b2d1bcd1bb9eca05ae59f852749c599d91a33c193fdfcb2e175e589",
+  "disagreement_cycles.py": "c33890c7fa87e43b6ff97292ceba55afee345413cda713db2d82b69c93bde20e",
+  "signed_bins.py": "3936fe08fe8bb377efcc33abe18e72049d690290b15e6a20a9c4d7c7ff8ce30f",
+  "signed_paths.py": "e44f8f82a08912c0b5f4fbcbf08b8311ba8c63554d47344c1bfae9c07d7181f8"
+ }
+}

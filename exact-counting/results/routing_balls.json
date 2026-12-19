@@ -1,0 +1,72 @@
+{
+ "stats": {
+  "candidates": 37704,
+  "accepted": 17790,
+  "windows": 1746,
+  "cut": 13539,
+  "inversion": 6375
+ },
+ "witness": {
+  "q": [
+   1,
+   3,
+   2,
+   0
+  ],
+  "T": 13,
+  "R": 15,
+  "counts": {
+   "candidates": 8,
+   "cut": 4,
+   "accepted": 3,
+   "inversion": 1
+  },
+  "answer": [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    1
+   ]
+  ]
+ },
+ "family": [
+  {
+   "pairs": 1,
+   "walks": 1
+  },
+  {
+   "pairs": 2,
+   "walks": 5
+  },
+  {
+   "pairs": 3,
+   "walks": 13
+  },
+  {
+   "pairs": 4,
+   "walks": 41
+  },
+  {
+   "pairs": 5,
+   "walks": 121
+  },
+  {
+   "pairs": 6,
+   "walks": 365
+  },
+  {
+   "pairs": 7,
+   "walks": 1093
+  }
+ ],
+ "hashes": {
+  "routing_balls.py": "fc3669c125ead1ee89d4c9e42f044549bab62d8ae0b836b8a334483ee431bc94",
+  "mixed_routing.py": "59a5fe651b2d1bcd1bb9eca05ae59f852749c599d91a33c193fdfcb2e175e589",
+  "disagreement_cycles.py": "c33890c7fa87e43b6ff97292ceba55afee345413cda713db2d82b69c93bde20e",
+  "signed_bins.py": "3936fe08fe8bb377efcc33abe18e72049d690290b15e6a20a9c4d7c7ff8ce30f",
+  "signed_paths.py": "e44f8f82a08912c0b5f4fbcbf08b8311ba8c63554d47344c1bfae9c07d7181f8"
+ }
+}

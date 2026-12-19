@@ -1,0 +1,6 @@
+# Archived digests cover historical CRLF bytes, including a final empty line
+# in two_track_dense.py. Keep the original Python and JSON bytes on checkout.
+experiments/** -text whitespace=cr-at-eol
+experiments/two_track_dense.py -text whitespace=cr-at-eol,-blank-at-eof
+paper/** -text
+results/** -text whitespace=cr-at-eol

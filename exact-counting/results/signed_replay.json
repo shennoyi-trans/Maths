@@ -1,0 +1,170 @@
+{
+ "replayed_terms": 80,
+ "exteriors": [
+  {
+   "m": 1,
+   "orders": 1,
+   "minimum": 1,
+   "maximum": 1
+  },
+  {
+   "m": 2,
+   "orders": 2,
+   "minimum": 1,
+   "maximum": 2
+  },
+  {
+   "m": 3,
+   "orders": 6,
+   "minimum": 1,
+   "maximum": 4
+  },
+  {
+   "m": 4,
+   "orders": 24,
+   "minimum": 1,
+   "maximum": 8
+  },
+  {
+   "m": 5,
+   "orders": 120,
+   "minimum": 1,
+   "maximum": 16
+  },
+  {
+   "m": 6,
+   "orders": 720,
+   "minimum": -3,
+   "maximum": 32
+  }
+ ],
+ "constant": -54,
+ "parameters": [
+  {
+   "m": 12,
+   "N": 360,
+   "H": 30,
+   "smallest_padding": 258,
+   "largest_padding": 282
+  },
+  {
+   "m": 50,
+   "N": 1272,
+   "H": 106,
+   "smallest_padding": 904,
+   "largest_padding": 1004
+  },
+  {
+   "m": 128,
+   "N": 3144,
+   "H": 262,
+   "smallest_padding": 2230,
+   "largest_padding": 2486
+  },
+  {
+   "m": 128,
+   "N": 3144,
+   "H": 262,
+   "smallest_padding": 2230,
+   "largest_padding": 2486
+  },
+  {
+   "m": 232,
+   "N": 5640,
+   "H": 470,
+   "smallest_padding": 3998,
+   "largest_padding": 4462
+  },
+  {
+   "m": 218,
+   "N": 5304,
+   "H": 442,
+   "smallest_padding": 3760,
+   "largest_padding": 4196
+  },
+  {
+   "m": 206,
+   "N": 5016,
+   "H": 418,
+   "smallest_padding": 3556,
+   "largest_padding": 3968
+  },
+  {
+   "m": 308,
+   "N": 7464,
+   "H": 622,
+   "smallest_padding": 5290,
+   "largest_padding": 5906
+  }
+ ],
+ "central_determinants": [
+  {
+   "q": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "values": [
+    0,
+    76500,
+    6419936,
+    129725100,
+    1310366016,
+    8675418500,
+    43078173120,
+    173442828636,
+    594986259200,
+    1798464963636,
+    4905947556000,
+    12292289635340,
+    28671935939136
+   ],
+   "result": 220
+  },
+  {
+   "q": [
+    1,
+    0,
+    7,
+    4,
+    6,
+    3,
+    11,
+    8,
+    9,
+    2,
+    10,
+    5
+   ],
+   "values": [
+    0,
+    1513,
+    56684,
+    662193,
+    4293712,
+    19441625,
+    69073308,
+    206011729,
+    538284608,
+    1268062857,
+    2748371500,
+    5562320753,
+    10630169424
+   ],
+   "result": 65
+  }
+ ],
+ "hashes": {
+  "signed_central.json": "2870269347bcc82af2b302abc2fff1f74497775a001c7f72db62afa93bce76bb",
+  "signed_replay.py": "0d412a49e2b87b46c2f058efe1dec907550f2d3f7858131c1ae3aa27fb6df8d6"
+ }
+}
